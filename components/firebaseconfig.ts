@@ -1,23 +1,17 @@
 // firebaseConfig.js
 import { initializeApp } from "firebase/app";
 import { getDatabase, ref, onValue, push, set, remove } from "firebase/database";
+require('dotenv').config();
 const firebaseConfig = {
-    apiKey: "AIzaSyCPLLZ_inkqnnF63HDayh7kHudXSdxe00c",
-
-  authDomain: "food-detector-134f5.firebaseapp.com",
-
-  databaseURL: "https://food-detector-134f5-default-rtdb.firebaseio.com",
-
-  projectId: "food-detector-134f5",
-
-  storageBucket: "food-detector-134f5.firebasestorage.app",
-
-  messagingSenderId: "294935776447",
-
-  appId: "1:294935776447:web:03470e32ef90c7befb8a0a",
-
-  measurementId: "G-R82VJTFMCD"
-}
+  apiKey: process.env.API_KEY,
+  authDomain: process.env.AUTH_DOMAIN,
+  databaseURL: process.env.DATABASE_URL,
+  projectId: process.env.PROJECT_ID,
+  storageBucket: process.env.STORAGE_BUCKET,
+  messagingSenderId: process.env.MESSAGING_SENDER_ID,
+  appId: process.env.APP_ID,
+  measurementId: process.env.MEASUREMENT_ID
+};
 
 // Initialize Firebase and Realtime Database
 const app = initializeApp(firebaseConfig);
