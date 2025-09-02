@@ -72,6 +72,7 @@ interface RecipeDetails {
   image: string;
   instructions: string;
 }
+const GOOGLE_KEY = process.env.GOOGLE_KEY;
 
 export default function Component() {
   const { user } = useUser();
@@ -312,7 +313,7 @@ export default function Component() {
           <Button
                 variant="outline"
                 onClick={async () => {
-                  const genAI = new GoogleGenerativeAI('AIzaSyBCag4JyNXDZDsZhUdltv-ftc-0Jfcy7GM');
+                  const genAI = new GoogleGenerativeAI("GOOGLE_KEY");
                   const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
                   try {
                     const daySchedule = schedule.filter((class_) => class_.day === day);
